@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Lost &amp; Found Ideas – De l’idéation à la conception</title>
+<meta name="claude:search" content="Site de présentation du projet Lost &amp; Found Ideas, une application intelligente de marketing digital qui retrouve et relance les idées de campagnes abandonnées. Détaille les sept étapes : problème, fonctionnalités, approche IA (RAG et multi-agents), données, schéma, scénario, éthique. Style vert casier et jaune.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ef;--surf:#fff;--ink:#14211f;--mute:#4f625e;--green:#2f6b5e;--dark:#1f4a41;--gold:#e3b23c;--line:#c9d4cf;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1816;--surf:#17231f;--ink:#e8f0ed;--mute:#9db3ad;--green:#5fb09d;--dark:#8fd0bf;--line:#2c3f39;--on:#0f1816}}
+:root[data-theme="dark"]{--bg:#0f1816;--surf:#17231f;--ink:#e8f0ed;--mute:#9db3ad;--green:#5fb09d;--dark:#8fd0bf;--line:#2c3f39;--on:#0f1816}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--green)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{padding:46px 0 30px}
+.sign{display:inline-block;background:var(--gold);color:#14211f;font:800 .9rem "Bricolage Grotesque",sans-serif;padding:5px 13px;border-radius:4px;margin-bottom:16px}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--green)}
+.lead{font-size:1.2rem;color:var(--mute);max-width:52ch;margin:16px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.toc a{display:block;border:2px solid var(--ink);border-radius:99px;padding:4px 14px;text-decoration:none;color:var(--ink);font-weight:500;font-size:.92rem}
+.toc a:hover{background:var(--gold);color:#14211f;border-color:var(--gold)}
+section{padding:46px 0 4px;border-top:2px solid var(--ink);margin-top:40px;display:grid;grid-template-columns:90px 1fr;gap:6px 22px}
+@media(max-width:640px){section{grid-template-columns:1fr}}
+.num{font:800 4rem/1 "Bricolage Grotesque",sans-serif;color:var(--green)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;margin-bottom:14px}
+.body{min-width:0}
+p{margin:0 0 14px;max-width:64ch}
+.qa{background:var(--surf);border:2px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.qa b{display:block;font:800 .8rem "Bricolage Grotesque",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 16px}
+.card{background:var(--green);color:var(--on);border-radius:8px;padding:16px;border:3px solid var(--dark)}
+.card .n{font:800 1.6rem "Bricolage Grotesque",sans-serif;color:var(--gold)}
+:root[data-theme="dark"] .card .n,:root:not([data-theme="light"]) .card .n{color:#14211f}
+.card b{display:block;font:700 1.1rem "Bricolage Grotesque",sans-serif;margin:2px 0 6px}
+.card span{font-size:.95rem}
+.callout{border-left:6px solid var(--gold);background:var(--surf);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 14px}
+.scroll{overflow-x:auto;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;min-width:520px;background:var(--surf)}
+th,td{text-align:left;padding:9px 12px;border:1px solid var(--line);font-size:.95rem;vertical-align:top}
+th{background:var(--green);color:var(--on)}
+.flow{display:flex;flex-direction:column;gap:0;margin:0 0 16px}
+.flow div{background:var(--surf);border:2px solid var(--green);border-radius:8px;padding:10px 14px;text-align:center}
+.flow div.h{background:var(--gold);border-color:var(--gold);color:#14211f;font-weight:600}
+.flow i{text-align:center;font-style:normal;font-weight:800;color:var(--green);line-height:1.5}
+ol.steps{padding:0;margin:0 0 14px;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#14211f;font:800 1rem "Bricolage Grotesque",sans-serif;display:grid;place-items:center}
+ul.pl{margin:0 0 14px;padding-left:20px}
+ul.pl li{margin-bottom:6px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;padding:0;list-style:none;margin:0}
+.checks li{background:var(--surf);border:2px solid var(--line);border-radius:8px;padding:8px 12px}
+.checks li::before{content:"✓ ";color:var(--green);font-weight:800}
+.note{font-size:.88rem;color:var(--mute)}
+footer{border-top:2px solid var(--ink);margin-top:50px;padding:18px 0 32px;color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="sign">Chapitre 2 · De l’idéation à la conception</span>
+  <h1>Lost &amp; Found <em>Ideas</em></h1>
+  <p class="lead">Retrouver et relancer les idées marketing oubliées. Chaque marque abandonne des idées de campagnes, des brouillons, des slogans refusés ou des promos jamais lancées : ce site les récupère et les remet au goût du jour.</p>
+  <ul class="toc" aria-label="Sommaire">
+    <li><a href="#e1">1 Idée</a></li><li><a href="#e2">2 Fonctionnalités</a></li><li><a href="#e3">3 Approche IA</a></li><li><a href="#e4">4 Données</a></li><li><a href="#e5">5 Schéma</a></li><li><a href="#e6">6 Scénario</a></li><li><a href="#e7">7 Éthique</a></li><li><a href="#e8">Checklist</a></li>
+  </ul>
+</header>
+
+<section id="e1"><div class="num">1</div><div class="body">
+  <h2>Du problème à l’idée</h2>
+  <div class="qa"><b>Problème</b>Les petites équipes marketing perdent beaucoup d’idées : notes dispersées dans WhatsApp, brouillons jamais publiés, concepts écartés « pas maintenant ». Quand une saison, une tendance ou un événement arrive, personne ne se souvient qu’une bonne idée existait déjà.</div>
+  <div class="qa"><b>Cible</b>Boutiques en ligne, agences, community managers freelances, PME tunisiennes.</div>
+  <div class="qa"><b>Solution</b>Une « boîte des objets trouvés » pour les idées. Le site collecte les idées abandonnées, les classe, puis les ressort au bon moment, adaptées au contexte actuel.</div>
+  <div class="qa"><b>Nom</b>Lost &amp; Found Ideas.</div>
+</div></section>
+
+<section id="e2"><div class="num">2</div><div class="body">
+  <h2>Trois fonctionnalités et originalité</h2>
+  <div class="cards">
+    <div class="card"><div class="n">01</div><b>Le dépôt d’idées</b><span>Le responsable colle ou importe notes, brouillons, captures et anciens posts. L’IA les transforme en fiches : idée, cible, raison de l’abandon, état.</span></div>
+    <div class="card"><div class="n">02</div><b>Le radar d’opportunités</b><span>Il repère les moments favorables (Ramadan, rentrée, soldes, tendance du moment) : « Cette idée de décembre 2025 est pertinente maintenant. »</span></div>
+    <div class="card"><div class="n">03</div><b>La remise à neuf vérifiée</b><span>L’idée est réécrite pour aujourd’hui, avec contrôle des prix, stocks et offres actuels avant toute publication.</span></div>
+  </div>
+  <div class="callout"><b>Originalité :</b> presque tous les outils servent à <i>créer</i> de nouvelles idées. Lost &amp; Found Ideas exploite la mémoire créative déjà payée par l’entreprise et résout le problème du « bon contenu au mauvais moment ».</div>
+</div></section>
+
+<section id="e3"><div class="num">3</div><div class="body">
+  <h2>Approche IA : RAG et multi-agents</h2>
+  <ul class="pl">
+    <li><b>RAG :</b> base des idées déposées, historique des campagnes, calendrier commercial, catalogue.</li>
+    <li><b>Agent archiviste :</b> structure et classe les idées.</li>
+    <li><b>Agent opportuniste :</b> associe chaque idée au contexte actuel (calendrier, saison, stock).</li>
+    <li><b>Agent contrôleur :</b> vérifie prix, offres et cohérence avant proposition.</li>
+  </ul>
+  <div class="callout"><b>Justification :</b> le RAG est indispensable pour retrouver des idées précises dans un grand volume de notes. Les trois rôles (classer, choisir le moment, contrôler) sont assez distincts pour justifier plusieurs agents. Un agent unique reste possible pour une très petite boutique.</div>
+</div></section>
+
+<section id="e4"><div class="num">4</div><div class="body">
+  <h2>Données, connaissances, outils</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Données</th><th>Source</th><th>Utilité</th></tr></thead>
+    <tbody>
+    <tr><td>Notes, brouillons, anciens posts</td><td>Import de fichiers, copier-coller</td><td>Constituer la base d’idées</td></tr>
+    <tr><td>Calendrier commercial et événements</td><td>Fichier du site, saisie utilisateur</td><td>Choisir le bon moment</td></tr>
+    <tr><td>Prix, stocks, offres</td><td>Catalogue actualisé</td><td>Vérifier les faits</td></tr>
+    <tr><td>Charte de la marque</td><td>Document (RAG)</td><td>Respecter l’identité</td></tr>
+    </tbody></table></div>
+  <p><b>Modèle :</b> un LLM pour résumer, classer et réécrire. <b>Outils :</b> import de fichiers, recherche documentaire, lecture du catalogue.</p>
+</div></section>
+
+<section id="e5"><div class="num">5</div><div class="body">
+  <h2>Schéma de fonctionnement</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>Entrées</b> : notes, brouillons, catalogue, calendrier</div><i aria-hidden="true">↓</i>
+    <div role="listitem"><b>Agent archiviste</b> : fiches d’idées classées</div><i aria-hidden="true">↓</i>
+    <div role="listitem"><b>Agent opportuniste</b> : idées à relancer selon le contexte</div><i aria-hidden="true">↓</i>
+    <div role="listitem"><b>Agent contrôleur</b> : prix, offres, cohérence ; retour si erreur</div><i aria-hidden="true">↓</i>
+    <div class="h" role="listitem">Validation humaine → idée remise à neuf, prête à publier</div>
+  </div>
+</div></section>
+
+<section id="e6"><div class="num">6</div><div class="body">
+  <h2>Scénario concret</h2>
+  <p>Une boutique de décoration prépare le mois de décembre.</p>
+  <ol class="steps">
+    <li>Le responsable dépose ses vieilles notes. Une idée de l’an dernier y figure : « Calendrier de l’avent avec une mini-surprise par jour », abandonnée faute de temps.</li>
+    <li>L’archiviste en fait une fiche : cible familles, raison d’abandon : charge de travail.</li>
+    <li>L’opportuniste la signale : décembre arrive et trois produits en stock s’y prêtent.</li>
+    <li>Le contrôleur constate qu’une des offres prévues n’existe plus et la remplace par une offre actuelle.</li>
+    <li>Le site propose 7 publications simplifiées au lieu de 24, le responsable valide.</li>
+  </ol>
+  <p class="note">Données fictives.</p>
+</div></section>
+
+<section id="e7"><div class="num">7</div><div class="body">
+  <h2>Contraintes et éthique</h2>
+  <div class="qa"><b>Contrainte technique ou économique</b>Analyser de gros volumes de notes coûte des appels au modèle. <b style="display:inline;text-transform:none;letter-spacing:0;font-size:inherit">Mesure :</b> classer chaque document une seule fois, stocker les fiches, et ne relancer le radar que lorsque le calendrier ou le catalogue change.</div>
+  <div class="qa"><b>Enjeu éthique</b>Les idées appartiennent à l’entreprise et peuvent contenir des données sensibles ou des idées d’anciens collaborateurs. Une idée périmée peut aussi induire les clients en erreur (ancien prix, offre terminée). <b style="display:inline;text-transform:none;letter-spacing:0;font-size:inherit">Mesure :</b> stockage sécurisé avec accès réservé au propriétaire, vérification systématique dans le catalogue actualisé, signalement des informations manquantes et validation humaine obligatoire.</div>
+</div></section>
+
+<section id="e8"><div class="num">✓</div><div class="body">
+  <h2>Checklist</h2>
+  <ul class="checks"><li>Problème, cible et nom</li><li>3 fonctionnalités et valeur ajoutée</li><li>Approche justifiée</li><li>Données et outils</li><li>Schéma</li><li>Scénario</li><li>Contrainte et éthique</li></ul>
+</div></section>
+
+<footer>Lost &amp; Found Ideas · Marketing digital et IA · ESSECT, 2e année, 2026</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Lost &amp; Found Ideas</title>
+<meta name="claude:search" content="Site de démonstration pour boutiques et équipes marketing : on dépose les idées de campagne abandonnées dans des casiers, un radar les ressort au bon moment (saison, événement) et une remise à neuf vérifie prix et stocks dans le catalogue avant publication. Ressemble à un bureau des objets trouvés pour idées marketing.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ef;--surf:#fff;--ink:#14211f;--mute:#4f625e;--green:#2f6b5e;--greenD:#1f4a41;--gold:#e3b23c;--line:#c9d4cf;--bad:#b3261e;--ok:#1d6b3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1816;--surf:#17231f;--ink:#e8f0ed;--mute:#9db3ad;--green:#5fb09d;--greenD:#8fd0bf;--gold:#e3b23c;--line:#2c3f39;--bad:#ff8a80;--ok:#7fd69c}}
+:root[data-theme="dark"]{--bg:#0f1816;--surf:#17231f;--ink:#e8f0ed;--mute:#9db3ad;--green:#5fb09d;--greenD:#8fd0bf;--gold:#e3b23c;--line:#2c3f39;--bad:#ff8a80;--ok:#7fd69c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.7rem;font-weight:700;margin-bottom:6px}
+section{padding:34px 0;border-top:2px solid var(--ink)}
+p.lead{max-width:56ch;color:var(--mute);margin:12px 0 0}
+.hero{padding:40px 0 30px}
+.sign{display:inline-block;background:var(--gold);color:#14211f;font:700 .95rem "Bricolage Grotesque",sans-serif;padding:6px 14px;border-radius:4px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--surf);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+button{font:600 .98rem "Instrument Sans",sans-serif;border:0;border-radius:8px;padding:11px 18px;cursor:pointer;background:var(--green);color:#fff}
+button:hover{background:var(--greenD)}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.ghost:hover{background:var(--line)}
+:root[data-theme="dark"] button,:root:not([data-theme="light"]) button{color:#0f1816}
+.lockers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:18px}
+.locker{background:var(--green);color:#fff;border-radius:6px;padding:14px;position:relative;min-height:150px;display:flex;flex-direction:column;gap:6px;border:3px solid var(--greenD);text-align:left;cursor:pointer;font-weight:400}
+.locker:hover{background:var(--green)}
+.locker.sel{outline:4px solid var(--gold)}
+.locker.hit{box-shadow:0 0 0 4px var(--gold)}
+.locker .n{font:800 1.5rem "Bricolage Grotesque",sans-serif;color:var(--gold)}
+.locker b{font:700 1.05rem/1.2 "Bricolage Grotesque",sans-serif}
+.locker small{opacity:.9}
+:root[data-theme="dark"] .locker,:root:not([data-theme="light"]) .locker{color:#0f1816;background:#5fb09d}
+:root[data-theme="dark"] .locker .n,:root:not([data-theme="light"]) .locker .n{color:#14211f}
+.tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:1px 9px;font-size:.78rem;margin-right:4px}
+.panel{background:var(--surf);border:1.5px solid var(--line);border-radius:10px;padding:18px;margin-top:16px}
+.empty{color:var(--mute);padding:18px;border:2px dashed var(--line);border-radius:8px;margin-top:16px}
+.ck{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.ck .i{font-weight:800;min-width:1.4em}
+.ok .i{color:var(--ok)}.bad .i{color:var(--bad)}.warn .i{color:#b7791f}
+.draft{background:var(--bg);border-left:6px solid var(--gold);padding:14px 16px;border-radius:0 8px 8px 0;margin:12px 0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td input{padding:6px 8px}
+.scroll{overflow-x:auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.top b{font:800 1.1rem "Bricolage Grotesque",sans-serif}
+.note{font-size:.85rem;color:var(--mute);margin-top:10px}
+.toast{color:var(--ok);font-weight:600;margin-left:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><b>Lost &amp; Found Ideas</b><button class="ghost" id="reset" type="button">Remettre l’exemple</button></div>
+
+<header class="hero">
+  <span class="sign">Bureau des idées trouvées</span>
+  <h1>Vos meilleures idées ne sont pas perdues. Elles attendent leur saison.</h1>
+  <p class="lead">Déposez les campagnes abandonnées, les brouillons et les slogans écartés. Le site les range dans des casiers, repère le bon moment pour les relancer et vérifie prix et stocks avant toute publication.</p>
+</header>
+
+<section id="depot">
+  <h2>1. Déposer une idée</h2>
+  <p class="lead">Collez une note, un brouillon ou une idée refusée.</p>
+  <div class="panel">
+    <label for="t">Titre de l’idée</label>
+    <input id="t" placeholder="Ex. : Calendrier de l’avent, une surprise par jour">
+    <label for="d">Description ou note brute</label>
+    <textarea id="d" placeholder="Ex. : Une mini-surprise par jour en décembre pour les familles. Trop de travail."></textarea>
+    <div class="row">
+      <div><label for="r">Raison de l’abandon</label>
+        <select id="r"><option>Manque de temps</option><option>Budget</option><option>Stock indisponible</option><option>Pas le bon moment</option><option>Autre</option></select></div>
+      <div><label for="y">Année de l’idée</label><input id="y" type="number" value="2025" min="2015" max="2026"></div>
+    </div>
+    <p style="margin:14px 0 0"><button id="add" type="button">Ranger dans un casier</button><span id="msg" class="toast" role="status"></span></p>
+  </div>
+</section>
+
+<section id="casiers">
+  <h2>2. Les casiers</h2>
+  <p class="lead">Chaque idée reçoit un numéro de casier et des étiquettes détectées automatiquement. Cliquez sur un casier pour le choisir.</p>
+  <div class="lockers" id="lockers"></div>
+</section>
+
+<section id="radar">
+  <h2>3. Le radar d’opportunités</h2>
+  <p class="lead">Choisissez le moment : les casiers pertinents s’illuminent.</p>
+  <div class="panel">
+    <label for="ev">Moment commercial</label>
+    <select id="ev"></select>
+    <div id="radarOut" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section id="neuf">
+  <h2>4. La remise à neuf vérifiée</h2>
+  <p class="lead">Sélectionnez un casier et un produit. Le site propose un brouillon et contrôle les faits dans le catalogue.</p>
+  <div class="panel">
+    <div class="row">
+      <div><label>Casier choisi</label><div id="chosen" style="padding:10px 0;font-weight:600">Aucun</div></div>
+      <div><label for="prod">Produit du catalogue</label><select id="prod"></select></div>
+    </div>
+    <label for="claim">Prix ou offre que vous voulez annoncer (facultatif)</label>
+    <input id="claim" placeholder="Ex. : 45 DT">
+    <p style="margin:14px 0 0"><button id="go" type="button">Remettre à neuf</button></p>
+    <div id="out"></div>
+  </div>
+</section>
+
+<section id="catalogue">
+  <h2>Catalogue de la boutique</h2>
+  <p class="lead">Source de vérité pour les prix et les stocks. Modifiez les valeurs pour tester la vérification (données fictives).</p>
+  <div class="panel scroll"><table><thead><tr><th>Produit</th><th>Prix (DT)</th><th>Stock</th></tr></thead><tbody id="cat"></tbody></table></div>
+  <p class="note">Démonstration : le classement, le radar et la vérification fonctionnent avec des règles simples dans votre navigateur. Une version complète utiliserait un modèle de langage et un RAG. Vos données restent sur cet appareil.</p>
+</section>
+</div>
+
+<script>
+var EVENTS={
+ avent:{n:"Avent et fêtes de fin d’année",k:["avent","noël","décembre","hiver","cadeau","calendrier","famille"]},
+ soldes:{n:"Soldes",k:["solde","remise","promo","-%","déstockage"]},
+ valentin:{n:"Saint-Valentin",k:["valentin","amour","couple","romantique"]},
+ mamans:{n:"Fête des mères",k:["maman","mère","mères"]},
+ ramadan:{n:"Ramadan",k:["ramadan","iftar","ftour","table","nuit"]},
+ ete:{n:"Été et vacances",k:["été","plage","vacances","soleil","voyage"]},
+ rentree:{n:"Rentrée",k:["rentrée","école","cartable","étudiant","bureau"]}
+};
+var DEFAULT_IDEAS=[
+ {id:1,t:"Calendrier de l’avent, une surprise par jour",d:"Une mini-surprise par jour en décembre pour les familles, avec la bougie parfumée en vedette.",r:"Manque de temps",y:2025,p:"Bougie parfumée"},
+ {id:2,t:"Pack rentrée étudiant",d:"Un lot cartable et trousse à prix réduit pour la rentrée des étudiants.",r:"Budget",y:2024,p:"Cartable"},
+ {id:3,t:"Table de ftour en famille",d:"Mettre en scène la vaisselle artisanale pendant les nuits de Ramadan.",r:"Pas le bon moment",y:2025,p:"Set de vaisselle"}
+];
+var DEFAULT_CAT=[
+ {n:"Bougie parfumée",p:18,s:24},{n:"Cartable",p:80,s:0},{n:"Set de vaisselle",p:65,s:6},{n:"Plaid en laine",p:45,s:12}
+];
+var ideas=[],cat=[],sel=null,ev="avent";
+function load(){try{var a=localStorage.getItem("lfi-ideas"),b=localStorage.getItem("lfi-cat");ideas=a?JSON.parse(a):null;cat=b?JSON.parse(b):null}catch(e){ideas=null;cat=null}
+ if(!ideas)ideas=JSON.parse(JSON.stringify(DEFAULT_IDEAS));if(!cat)cat=JSON.parse(JSON.stringify(DEFAULT_CAT))}
+function save(){try{localStorage.setItem("lfi-ideas",JSON.stringify(ideas));localStorage.setItem("lfi-cat",JSON.stringify(cat))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function score(i,key){var tx=(i.t+" "+i.d).toLowerCase(),c=0;EVENTS[key].k.forEach(function(w){if(tx.indexOf(w)>-1)c++});return c}
+function tags(i){var o=[];for(var k in EVENTS){if(score(i,k)>0)o.push(k)}return o}
+function guessEv(){var m=new Date().getMonth()+1;return {1:"soldes",2:"valentin",5:"mamans",6:"ete",7:"ete",8:"rentree",9:"rentree"}[m]||"avent"}
+function $(id){return document.getElementById(id)}
+
+function renderLockers(){
+ var h="";
+ if(!ideas.length){$("lockers").innerHTML="";$("lockers").insertAdjacentHTML("afterend","");}
+ ideas.forEach(function(i){
+  var hit=score(i,ev)>0;
+  h+='<button type="button" class="locker'+(sel===i.id?" sel":"")+(hit?" hit":"")+'" data-id="'+i.id+'" aria-pressed="'+(sel===i.id)+'">'+
+  '<span class="n">'+String(i.id).padStart(2,"0")+'</span><b>'+esc(i.t)+'</b>'+
+  '<small>'+esc(i.r)+", "+i.y+'</small><span>'+tags(i).map(function(k){return '<span class="tag">'+esc(EVENTS[k].n.split(" ")[0])+'</span>'}).join("")+'</span></button>'});
+ $("lockers").innerHTML=h||'<div class="empty">Aucun casier pour l’instant. Déposez une première idée ci-dessus.</div>';
+ var b=$("lockers").querySelectorAll(".locker");
+ for(var j=0;j<b.length;j++)b[j].onclick=function(){sel=+this.getAttribute("data-id");var i=ideas.filter(function(x){return x.id===sel})[0];
+  if(i&&i.p){var idx=cat.findIndex(function(c){return c.n===i.p});if(idx>-1)$("prod").value=idx}
+  renderAll()}
+}
+function renderRadar(){
+ var hits=ideas.filter(function(i){return score(i,ev)>0}).sort(function(a,b){return score(b,ev)-score(a,ev)});
+ $("radarOut").innerHTML=hits.length?hits.map(function(i){return '<div class="ck ok"><span class="i">✓</span><span><b>Casier '+String(i.id).padStart(2,"0")+" : "+esc(i.t)+'</b><br>Idée de '+i.y+' (abandon : '+esc(i.r.toLowerCase())+'). Elle correspond à « '+esc(EVENTS[ev].n)+' ».</span></div>'}).join(""):
+ '<div class="empty" style="margin:0">Aucune idée ne correspond à ce moment. Déposez-en une ou changez de moment.</div>'
+}
+function renderChosen(){
+ var i=ideas.filter(function(x){return x.id===sel})[0];
+ $("chosen").textContent=i?"Casier "+String(i.id).padStart(2,"0")+" : "+i.t:"Aucun : cliquez sur un casier"}
+function renderCat(){
+ $("cat").innerHTML=cat.map(function(c,k){return '<tr><td>'+esc(c.n)+'</td><td><input type="number" min="0" value="'+c.p+'" data-k="'+k+'" data-f="p" aria-label="Prix de '+esc(c.n)+'"></td><td><input type="number" min="0" value="'+c.s+'" data-k="'+k+'" data-f="s" aria-label="Stock de '+esc(c.n)+'"></td></tr>'}).join("");
+ var ins=$("cat").querySelectorAll("input");
+ for(var j=0;j<ins.length;j++)ins[j].onchange=function(){cat[+this.dataset.k][this.dataset.f]=Math.max(0,+this.value||0);save()};
+ var cur=$("prod").value;
+ $("prod").innerHTML=cat.map(function(c,k){return '<option value="'+k+'">'+esc(c.n)+'</option>'}).join("");
+ if(cur&&cat[+cur])$("prod").value=cur;
+}
+function renderAll(){renderLockers();renderRadar();renderChosen()}
+
+$("add").onclick=function(){
+ var t=$("t").value.trim(),d=$("d").value.trim();
+ if(!t||!d){$("msg").style.color="var(--bad)";$("msg").textContent="Ajoutez un titre et une description.";return}
+ var id=ideas.reduce(function(m,i){return Math.max(m,i.id)},0)+1;
+ var p="";cat.forEach(function(c){if((t+" "+d).toLowerCase().indexOf(c.n.toLowerCase().split(" ")[0])>-1)p=c.n});
+ ideas.push({id:id,t:t,d:d,r:$("r").value,y:+$("y").value||2025,p:p});
+ $("t").value="";$("d").value="";save();sel=id;renderAll();
+ $("msg").style.color="var(--ok)";$("msg").textContent="Idée rangée dans le casier "+String(id).padStart(2,"0")+".";
+};
+$("ev").onchange=function(){ev=this.value;renderLockers();renderRadar()};
+$("reset").onclick=function(){ideas=JSON.parse(JSON.stringify(DEFAULT_IDEAS));cat=JSON.parse(JSON.stringify(DEFAULT_CAT));sel=null;$("out").innerHTML="";save();renderCat();renderAll()};
+
+$("go").onclick=function(){
+ var i=ideas.filter(function(x){return x.id===sel})[0],o=$("out");
+ if(!i){o.innerHTML='<div class="empty">Choisissez d’abord un casier.</div>';return}
+ var c=cat[+$("prod").value];if(!c){o.innerHTML='<div class="empty">Le catalogue est vide.</div>';return}
+ var checks=[],claim=$("claim").value.trim(),blocked=false;
+ var yr=new Date().getFullYear();
+ if(c.s<=0){checks.push(["bad","Stock épuisé","« "+c.n+" » n’est plus disponible. Ne publiez pas avant réassort ou choisissez un autre produit."]);blocked=true}
+ else if(c.s<5)checks.push(["warn","Stock faible","Il reste "+c.s+" unité(s) de « "+c.n+" ». Prévoyez une mention « quantités limitées »."]);
+ else checks.push(["ok","Stock disponible",c.s+" unités de « "+c.n+" »."]);
+ if(claim){var m=claim.match(/(\d+)/);
+  if(m&&+m[1]!==c.p){checks.push(["bad","Prix incohérent","Vous annoncez "+claim+", le catalogue indique "+c.p+" DT. Le brouillon utilise le prix du catalogue."])}
+  else if(m)checks.push(["ok","Prix confirmé",c.p+" DT correspond au catalogue."])}
+ else checks.push(["ok","Prix du catalogue",c.p+" DT sera utilisé dans le texte."]);
+ if(i.y<yr)checks.push(["warn","Idée ancienne","L’idée date de "+i.y+". Vérifiez que l’offre et les conditions d’alors n’ont pas changé."]);
+ if(score(i,ev)===0)checks.push(["warn","Moment peu adapté","Cette idée ne correspond pas au moment « "+EVENTS[ev].n+" ». Consultez le radar."]);
+ var txt="Retrouvé dans nos archives : "+i.t.toLowerCase()+".\n"+c.n+" à "+c.p+" DT"+(c.s<5&&c.s>0?", quantités limitées":"")+".\nPassez nous voir en boutique !";
+ var h='<h3 style="margin:18px 0 6px;font-size:1.2rem">Contrôle des faits</h3>'+checks.map(function(k){return '<div class="ck '+k[0]+'"><span class="i">'+({ok:"✓",bad:"✕",warn:"!"})[k[0]]+'</span><span><b>'+k[1]+'</b> : '+esc(k[2])+'</span></div>'}).join("");
+ h+='<h3 style="margin:18px 0 6px;font-size:1.2rem">Brouillon remis à neuf</h3><div class="draft" id="dr">'+esc(txt)+'</div>';
+ if(blocked)h+='<p class="note"><b>Publication bloquée :</b> corrigez le problème de stock.</p>';
+ else h+='<label class="ck" style="font-weight:500"><input type="checkbox" id="val" style="width:auto;margin-top:5px"> J’ai relu ce texte et je valide sa publication.</label><p style="margin:8px 0 0"><button type="button" id="cp" disabled>Copier le texte validé</button><span id="cm" class="toast" role="status"></span></p>';
+ o.innerHTML=h;
+ if(!blocked){$("val").onchange=function(){$("cp").disabled=!this.checked};
+  $("cp").onclick=function(){var t=$("dr").textContent;try{navigator.clipboard.writeText(t).then(function(){$("cm").textContent="Copié."},function(){$("cm").textContent="Sélectionnez le texte pour le copier."})}catch(e){$("cm").textContent="Sélectionnez le texte pour le copier."}}}
+};
+
+load();
+ev=guessEv();
+$("ev").innerHTML=Object.keys(EVENTS).map(function(k){return '<option value="'+k+'">'+EVENTS[k].n+'</option>'}).join("");
+$("ev").value=ev;
+renderCat();renderAll();
+</script>
+</body>
+</html>
